@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compliance Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Client Compliance Dashboard</h1>
+
+<div class="card">
+    <h2>Compliance Score</h2>
+    <div class="score">{{ score }}%</div>
+</div>
+
+<div class="card">
+    <h2>Security Summary</h2>
+    <ul class="summary-list">
+        <li>Critical: {{ summary.critical }}</li>
+        <li>High: {{ summary.high }}</li>
+        <li>Medium: {{ summary.medium }}</li>
+        <li>Low: {{ summary.low }}</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Recent Findings</h2>
+    {% if findings %}
+        {% for f in findings %}
+            <div class="finding {{ f.Status|lower }}">
+                {{ f.Name }} — {{ f.Status }}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No issues</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Recommended Actions</h2>
+    <ul class="actions">
+        {% for a in actions %}
+            <li>{{ a }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</div>
+
+</body>
+</html>
